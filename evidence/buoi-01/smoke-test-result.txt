@@ -1,0 +1,172 @@
+== Tool checks ==
+[PASS] git installed
+[PASS] docker installed
+[PASS] node installed
+[PASS] python installed
+\n== Docker checks ==
+Docker version 24.0.6, build ed223bc
+[PASS] docker CLI
+Docker Compose version v2.22.0-desktop.2
+[PASS] docker compose v2
+Client:
+ Version:    24.0.6
+ Context:    desktop-linux
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.11.2-desktop.5
+    Path:     /Users/vominhquan/.docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v2.22.0-desktop.2
+    Path:     /Users/vominhquan/.docker/cli-plugins/docker-compose
+  dev: Docker Dev Environments (Docker Inc.)
+    Version:  v0.1.0
+    Path:     /Users/vominhquan/.docker/cli-plugins/docker-dev
+  extension: Manages Docker extensions (Docker Inc.)
+    Version:  v0.2.20
+    Path:     /Users/vominhquan/.docker/cli-plugins/docker-extension
+  init: Creates Docker-related starter files for your project (Docker Inc.)
+    Version:  v0.1.0-beta.8
+    Path:     /Users/vominhquan/.docker/cli-plugins/docker-init
+  sbom: View the packaged-based Software Bill Of Materials (SBOM) for an image (Anchore Inc.)
+    Version:  0.6.0
+    Path:     /Users/vominhquan/.docker/cli-plugins/docker-sbom
+  scan: Docker Scan (Docker Inc.)
+    Version:  v0.26.0
+    Path:     /Users/vominhquan/.docker/cli-plugins/docker-scan
+  scout: Docker Scout (Docker Inc.)
+    Version:  v1.0.7
+    Path:     /Users/vominhquan/.docker/cli-plugins/docker-scout
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 14
+ Server Version: 24.0.6
+ Storage Driver: overlay2
+  Backing Filesystem: extfs
+  Supports d_type: true
+  Using metacopy: false
+  Native Overlay Diff: true
+  userxattr: false
+ Logging Driver: json-file
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local logentries splunk syslog
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 8165feabfdfe38c65b599c4993d227328c231fca
+ runc version: v1.1.8-0-g82f18fe
+ init version: de40ad0
+ Security Options:
+  seccomp
+   Profile: unconfined
+  cgroupns
+ Kernel Version: 6.4.16-linuxkit
+ Operating System: Docker Desktop
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 4
+ Total Memory: 3.839GiB
+ Name: docker-desktop
+ ID: 4d4cd29f-3b91-4d3c-aed7-14079ade051b
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ HTTP Proxy: http.docker.internal:3128
+ HTTPS Proxy: http.docker.internal:3128
+ No Proxy: hubproxy.docker.internal
+ Experimental: false
+ Insecure Registries:
+  hubproxy.docker.internal:5555
+  127.0.0.0/8
+ Live Restore Enabled: false
+
+WARNING: daemon is not using the default seccomp profile
+[PASS] docker daemon ready
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+[PASS] hello-world container
+\n== Image checks ==
+[PASS] image registry:2
+[PASS] image python:3.11-slim
+[PASS] image node:20-alpine
+[PASS] image postgres:15-alpine
+[PASS] image rabbitmq:3-management
+[PASS] image eclipse-mosquitto:2
+[PASS] image nginx:alpine
+[PASS] image traefik:v3.1
+[PASS] image prom/prometheus:v2.54.1
+[PASS] image grafana/grafana:11.2.0
+[PASS] image redis:7-alpine
+[PASS] image swaggerapi/swagger-ui:v5.17.14
+[PASS] image hello-world:latest
+[PASS] image ultralytics/ultralytics:latest-cpu
+\n== Ultralytics check ==
+Creating new Ultralytics Settings v0.0.6 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+8.4.50
+[PASS] ultralytics yolo version
+\n== Compose mini-stack check ==
+ Network compose_default  Creating
+ Network compose_default  Created
+ Container compose-redis-1  Creating
+ Container compose-registry-1  Creating
+ Container compose-nginx-1  Creating
+ Container compose-registry-1  Created
+ Container compose-redis-1  Created
+ Container compose-nginx-1  Created
+ Container compose-registry-1  Starting
+ Container compose-redis-1  Starting
+ Container compose-nginx-1  Starting
+ Container compose-registry-1  Started
+ Container compose-nginx-1  Started
+ Container compose-redis-1  Started
+NAME                 IMAGE            COMMAND                                            SERVICE    CREATED         STATUS                   PORTS
+compose-nginx-1      nginx:alpine     "/docker-entrypoint.sh nginx -g 'daemon off;'"     nginx      8 seconds ago   Up 5 seconds (healthy)   0.0.0.0:8081->80/tcp
+compose-redis-1      redis:7-alpine   "docker-entrypoint.sh redis-server"                redis      8 seconds ago   Up 5 seconds (healthy)   6379/tcp
+compose-registry-1   registry:2       "/entrypoint.sh /etc/docker/registry/config.yml"   registry   8 seconds ago   Up 5 seconds             0.0.0.0:5000->5000/tcp
+[PASS] nginx reachable on localhost:8081
+[WARN] local registry not reachable on localhost:5000
+ Container compose-nginx-1  Stopping
+ Container compose-redis-1  Stopping
+ Container compose-registry-1  Stopping
+ Container compose-registry-1  Stopped
+ Container compose-registry-1  Removing
+ Container compose-redis-1  Stopped
+ Container compose-redis-1  Removing
+ Container compose-registry-1  Removed
+ Container compose-nginx-1  Stopped
+ Container compose-nginx-1  Removing
+ Container compose-redis-1  Removed
+ Container compose-nginx-1  Removed
+ Network compose_default  Removing
+ Network compose_default  Removed
+\nALL CHECKS FINISHED. Read evidence/buoi-01/smoke-test-result.txt for details.

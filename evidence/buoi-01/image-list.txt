@@ -1,0 +1,15 @@
+REPOSITORY:TAG                       IMAGE ID       SIZE
+nginx:alpine                         f787d2269bb5   62.4MB
+ultralytics/ultralytics:latest-cpu   1fe7c206f4f3   2.03GB
+python:3.11-slim                     5d617d87925d   124MB
+redis:7-alpine                       487efc061638   39.1MB
+postgres:15-alpine                   c1dd58d6cec8   274MB
+node:20-alpine                       11cedc39e663   136MB
+eclipse-mosquitto:2                  315e99cbcdc0   22.2MB
+hello-world:latest                   e2ac70e7319a   10.1kB
+rabbitmq:3-management                de912cbbf07f   252MB
+traefik:v3.1                         075808f3fdf7   178MB
+grafana/grafana:11.2.0               de903bc9ce7c   478MB
+prom/prometheus:v2.54.1              4022a502929b   275MB
+swaggerapi/swagger-ui:v5.17.14       383f9b1c52b3   116MB
+registry:2                           26b2eb03618e   25.4MB
